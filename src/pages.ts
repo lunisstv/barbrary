@@ -19,7 +19,7 @@ async function write(file: string, path: string, root: string) {
     const { html, title, description } = await render(path, root);
     let page = template.replaceAll(/(src|href)="\.\//g, (_, name) => `${name}="${root}`);
     page = replace(page, 'data-root="./"', `data-root="${root}"`);
-    page = replace(page, "<title>Bar Ingredient Catalogue</title>", `<title>${escape(title)}</title>`);
+    page = replace(page, "<title>Barbrary</title>", `<title>${escape(title)}</title>`);
     page = replace(page, 'name="description" content=""', `name="description" content="${escape(description)}"`);
     page = replace(page, '<div id="app"></div>', `<div id="app">${html}</div>`);
     mkdirSync(new URL("./", new URL(file, dist)), { recursive: true });
@@ -31,5 +31,5 @@ await write("catalogue/index.html", "catalogue/", "../");
 await write("docs/index.html", "docs/", "../");
 for (const { id } of data) await write(`ingredients/${id}/index.html`, `ingredients/${id}/`, "../../");
 // shortcut: GitHub shows this page for any wrong address, so it needs an absolute path. Change it when the site gets its own domain.
-await write("404.html", "404", `/${(process.env.GITHUB_REPOSITORY ?? "lunisstv/bar-ingredient-catalog").split("/")[1]}/`);
+await write("404.html", "404", `/${(process.env.GITHUB_REPOSITORY ?? "lunisstv/barbrary").split("/")[1]}/`);
 console.log(`Wrote ${data.length + 4} pages`);

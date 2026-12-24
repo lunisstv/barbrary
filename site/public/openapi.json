@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Bar Ingredient Catalogue",
+    "title": "Barbrary",
     "version": "1.0.0",
     "description": "Public API. No key needed."
   },

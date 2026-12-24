@@ -1,11 +1,11 @@
-# Bar Ingredient Catalogue
+# Barbrary
 
 A free, open catalogue of cocktail ingredients with a JSON API. Look up "gin" and get typical values for gin, or look up a specific bottle and get its own strength, origin, colour and flavours.
 
 It belongs to no particular app. Any bar tool, website or script can use it, without an account or key.
 
-- **Website and docs:** <https://lunisstv.github.io/bar-ingredient-catalog/>
-- **Missing an ingredient?** [Request it](https://github.com/lunisstv/bar-ingredient-catalog/issues/new?template=ingredient.yml)
+- **Website and docs:** <https://lunisstv.github.io/barbrary/>
+- **Missing an ingredient?** [Request it](https://github.com/lunisstv/barbrary/issues/new?template=ingredient.yml)
 - **Want to help?** Read the [contribution guide](CONTRIBUTING.md)
 
 ## Use the API
@@ -16,15 +16,15 @@ It belongs to no particular app. Any bar tool, website or script can use it, wit
 | `api/v1/ingredients/{id}.json` | One ingredient |
 
 ```bash
-curl https://lunisstv.github.io/bar-ingredient-catalog/api/v1/ingredients/berliner-luft.json
+curl https://lunisstv.github.io/barbrary/api/v1/ingredients/berliner-luft.json
 ```
 
 To search, load the catalogue once and use the included search function. It puts exact names first and ignores accents:
 
 ```js
-import { searchIngredients } from "https://lunisstv.github.io/bar-ingredient-catalog/search.js";
+import { searchIngredients } from "https://lunisstv.github.io/barbrary/search.js";
 
-const response = await fetch("https://lunisstv.github.io/bar-ingredient-catalog/api/v1/ingredients.json");
+const response = await fetch("https://lunisstv.github.io/barbrary/api/v1/ingredients.json");
 const { data } = await response.json();
 
 searchIngredients(data, "gin")[0].name; // "Gin"

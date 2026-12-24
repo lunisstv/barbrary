@@ -34,7 +34,7 @@ onMounted(() => {
     <header class="topbar">
         <a :href="link('')" class="brand">
             <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13 2h6v8c0 3 5 4 5 9v9a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-9c0-5 5-6 5-9z" /></svg>
-            Bar Ingredient Catalogue
+            Barbrary
         </a>
         <SearchBox v-if="page.name === 'ingredient' || page.name === 'docs'" />
         <nav aria-label="Main">

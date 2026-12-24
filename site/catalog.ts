@@ -130,7 +130,7 @@ export function colorOrder(entry: Entry) {
 
 /** Title and description for search engines and shared links. */
 export function headOf(page: Page) {
-    const name = "Bar Ingredient Catalogue";
+    const name = "Barbrary";
     if (page.name === "ingredient") {
         const { entry } = page;
         const text = entry.description ?? `Strength, origin, colour and flavours of ${entry.name}.`;

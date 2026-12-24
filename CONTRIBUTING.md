@@ -4,14 +4,14 @@ Thank you for helping to fill the bar. You don't need to write code.
 
 ## Request an ingredient
 
-1. Search the [website](https://lunisstv.github.io/bar-ingredient-catalog/) first, in case it is already there.
-2. Fill in the [request form](https://github.com/lunisstv/bar-ingredient-catalog/issues/new?template=ingredient.yml). Only the name is required.
+1. Search the [website](https://lunisstv.github.io/barbrary/) first, in case it is already there.
+2. Fill in the [request form](https://github.com/lunisstv/barbrary/issues/new?template=ingredient.yml). Only the name is required.
 
 An admin checks the request. Once approved, it goes live within a few minutes.
 
 ## Fix a wrong value
 
-[Open an issue](https://github.com/lunisstv/bar-ingredient-catalog/issues/new) with the ingredient, the correct value and a link that confirms it.
+[Open an issue](https://github.com/lunisstv/barbrary/issues/new) with the ingredient, the correct value and a link that confirms it.
 
 You can also change it yourself:
 
