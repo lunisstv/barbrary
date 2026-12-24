@@ -39,3 +39,13 @@ export function searchIngredients(ingredients, query) {
     }
     return matches.sort((a, b) => a.rank - b.rank || a.kind - b.kind || (a.name < b.name ? -1 : 1)).map((match) => match.item);
 }
+
+/**
+ * Picks any one ingredient. Filter the list first to narrow the choice.
+ * @template T
+ * @param {T[]} ingredients
+ * @returns {T | undefined} undefined if the list is empty
+ */
+export function randomIngredient(ingredients) {
+    return ingredients[Math.floor(Math.random() * ingredients.length)];
+}

@@ -31,6 +31,13 @@ const { data } = await response.json();
 searchIngredients(data, "gin")[0].name; // "Gin"
 ```
 
+For a random ingredient, use `randomIngredient` from the same file. Filter the list first to narrow the choice:
+
+```js
+randomIngredient(data); // anything
+randomIngredient(data.filter((item) => item.kind === "product")); // any bottle
+```
+
 An entry looks like this. Unknown values are `null`, or an empty list for `aliases` and `flavors`.
 
 ```json

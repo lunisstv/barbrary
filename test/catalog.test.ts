@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { searchIngredients } from "../src/search.js";
+import { randomIngredient, searchIngredients } from "../src/search.js";
 import { changes, ingredientFromIssue } from "../src/approve.ts";
 import { checkCatalog, InvalidIngredient, serialize, type Ingredient } from "../src/ingredient.ts";
 
@@ -29,6 +29,14 @@ test("search returns the generic type first, then specific bottles", () => {
     assert.equal(first("kümmerling"), "kuemmerling");
     assert.equal(first("no such bottle"), undefined);
     assert.equal(first("%%%"), undefined);
+});
+
+test("random can return every ingredient, and nothing from an empty list", (t) => {
+    const random = t.mock.method(Math, "random", () => 0);
+    assert.equal(randomIngredient(data), data[0]);
+    random.mock.mockImplementation(() => 1 - Number.EPSILON);
+    assert.equal(randomIngredient(data), data.at(-1));
+    assert.equal(randomIngredient([]), undefined);
 });
 
 const issue = (fields: Record<string, string>) =>

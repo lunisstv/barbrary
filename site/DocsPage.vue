@@ -3,7 +3,7 @@ import CodeBlock from "./CodeBlock.vue";
 import RequestBox from "./RequestBox.vue";
 import { entries, find, link, repositoryUrl, siteUrl } from "./catalog.ts";
 
-const SECTIONS = [["start", "Quick start"], ["files", "Files"], ["search", "Search"], ["fields", "Fields"], ["rules", "Good to know"], ["request", "Request an ingredient"]];
+const SECTIONS = [["start", "Quick start"], ["files", "Files"], ["search", "Search"], ["random", "Random"], ["fields", "Fields"], ["rules", "Good to know"], ["request", "Request an ingredient"]];
 const FIELDS = [
     ["id", "text", "Identifier. It never changes, so your app can store it."],
     ["name", "text", "Name as printed on the label."],
@@ -30,6 +30,15 @@ const { data } = await response.json();
 
 searchIngredients(data, "gin")[0].name;       // "Gin"
 searchIngredients(data, "tanqueray")[0].abv;  // ${find("tanqueray-london-dry-gin")?.abv}`;
+const random = `import { randomIngredient } from "${siteUrl}search.js";
+
+const response = await fetch("${siteUrl}api/v1/ingredients.json");
+const { data } = await response.json();
+
+randomIngredient(data);  // anything
+randomIngredient(data.filter((item) => item.kind === "product"));  // any bottle
+randomIngredient(data.filter((item) => item.abv === 0));  // alcohol-free`;
+const randomCurl = `curl -s ${siteUrl}api/v1/ingredients.json | jq -c ".data[]" | shuf -n 1 | jq`;
 const python = `import json
 from urllib.request import urlopen
 
@@ -61,7 +70,7 @@ print(gin["abv"])  # ${find("gin")?.abv}`;
                     <tbody>
                         <tr><td><a :href="link('api/v1/ingredients.json')"><code>/api/v1/ingredients.json</code></a></td><td>All {{ entries.length }} ingredients in <code>data</code>, and their number in <code>total</code></td></tr>
                         <tr><td><code>/api/v1/ingredients/{id}.json</code></td><td>One ingredient in <code>data</code></td></tr>
-                        <tr><td><a :href="link('search.js')"><code>/search.js</code></a></td><td>The search function of this website</td></tr>
+                        <tr><td><a :href="link('search.js')"><code>/search.js</code></a></td><td>The search function of this website, and one that picks a random ingredient</td></tr>
                         <tr><td><a :href="link('openapi.json')"><code>/openapi.json</code></a></td><td>The API as an OpenAPI description</td></tr>
                     </tbody>
                 </table>
@@ -71,6 +80,12 @@ print(gin["abv"])  # ${find("gin")?.abv}`;
             <p>Search runs in your app. Load the catalogue once and pass it to <code>searchIngredients</code>. Exact names come first, so “gin” returns plain gin before any particular one. Accents and punctuation don’t matter.</p>
             <CodeBlock title="JavaScript" :code="javascript" />
             <CodeBlock title="Python" :code="python" />
+
+            <h2 id="random">Random</h2>
+            <p>The random pick runs in your app too, because every address always answers with the same file. Load the catalogue once and pass it to <code>randomIngredient</code>, as often as you like.</p>
+            <CodeBlock title="JavaScript" :code="random" />
+            <p>In a terminal, with <code>jq</code> installed:</p>
+            <CodeBlock title="Terminal" :code="randomCurl" />
 
             <h2 id="fields">Fields</h2>
             <p>Every ingredient has all fields. Unknown values are <code>null</code>, unknown lists are empty.</p>

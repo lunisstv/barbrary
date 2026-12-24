@@ -51,7 +51,7 @@ Before you open a pull request, run `npm test` and `npm run build`.
 |---|---|
 | `data/ingredients.json` | All ingredients |
 | `site/` | Website, built with Vue |
-| `src/search.js` | Search function, also offered to other apps |
+| `src/search.js` | Search and random functions, also offered to other apps |
 | `site/bottles.ts` | The bottle drawings |
 | `src/build.ts` | Writes the API files |
 | `src/pages.ts` | Writes one HTML page per ingredient |
