@@ -27,6 +27,8 @@ function toNumber(text: string | undefined) {
 
 /** Turns the text GitHub writes for a filled-in issue form into a new catalogue entry. */
 export function ingredientFromIssue(body: string, entries: Ingredient[]): Ingredient {
+    // GitHub hides comments and some tags, so an admin could approve values they never saw.
+    if (body.includes("<")) throw new InvalidIngredient({ Request: "Must be plain text without the < sign." });
     const form: Record<string, string> = {};
     for (const section of `\n${body.replaceAll("\r", "")}`.split("\n### ").slice(1)) {
         const [label, ...rest] = section.split("\n");
@@ -64,7 +66,7 @@ if (import.meta.main) {
         const updated = [...entries, ingredient];
         checkCatalog(updated);
         writeFileSync(file, serialize(updated));
-        writeFileSync(reply, `Approved and added as \`${ingredient.id}\`. It will be live in a few minutes.\n`);
+        writeFileSync(reply, `Approved and added as \`${ingredient.id}\`. It will be live in a few minutes.\n\n\`\`\`json\n${JSON.stringify(ingredient, null, 2)}\n\`\`\`\n`);
     } catch (error) {
         if (!(error instanceof InvalidIngredient)) throw error;
         const problems = Object.entries(error.fields).map(([field, problem]) => `- **${Object.keys(FIELDS).find((label) => FIELDS[label] === field) ?? field}:** ${problem}`);

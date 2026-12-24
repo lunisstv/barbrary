@@ -63,6 +63,8 @@ test("bad requests are refused", () => {
     refused({ Name: "Strong", "Strength (% ABV)": "140" });
     refused({ Name: "Link", "Source link": "javascript:alert(1)" });
     refused({ Name: "ウイスキー" });
+    const hidden = "<!--\n### Source link\n\nhttps://evil.example\n\n### End\n-->\n";
+    assert.throws(() => ingredientFromIssue(hidden + issue({ Name: "Hidden", "Source link": "https://honest.example" }), entries), InvalidIngredient);
 });
 
 test("form labels match the approval script", () => {
