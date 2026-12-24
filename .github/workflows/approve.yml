@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Add the ingredient
+      - name: Update the catalogue
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
@@ -42,7 +42,7 @@ jobs:
             git reset --quiet --hard origin/main
             echo "Something went wrong, see the Actions tab. Set the approved label again to retry." > "$reply"
             node src/approve.ts "$reply" || give_up
-            git commit --quiet --all --message "Add ingredient from request $ISSUE"
+            git commit --quiet --all --message "Update catalogue from request $ISSUE"
             if git push --quiet origin HEAD:main; then
               # Pushes made by a workflow do not start other workflows.
               gh workflow run publish.yml --ref main

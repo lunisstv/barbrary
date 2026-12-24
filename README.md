@@ -6,6 +6,7 @@ It belongs to no particular app. Any bar tool, website or script can use it, wit
 
 - **Website and docs:** <https://lunisstv.github.io/barbrary/>
 - **Missing an ingredient?** [Request it](https://github.com/lunisstv/barbrary/issues/new?template=ingredient.yml)
+- **Found a wrong value?** [Correct it](https://github.com/lunisstv/barbrary/issues/new?template=correction.yml)
 - **Want to help?** Read the [contribution guide](CONTRIBUTING.md)
 
 ## Use the API

@@ -11,7 +11,10 @@ An admin checks the request. Once approved, it goes live within a few minutes.
 
 ## Fix a wrong value
 
-[Open an issue](https://github.com/lunisstv/barbrary/issues/new) with the ingredient, the correct value and a link that confirms it.
+1. Open the ingredient on the [website](https://lunisstv.github.io/barbrary/) and select "Correct it on GitHub". You can also open the [correction form](https://github.com/lunisstv/barbrary/issues/new?template=correction.yml) directly.
+2. Fill in only what is wrong, and add a link that confirms it. Empty fields stay as they are, and a single `-` removes a value.
+
+An admin checks the correction, just like a request.
 
 You can also change it yourself:
 
@@ -52,8 +55,8 @@ Before you open a pull request, run `npm test` and `npm run build`.
 | `site/bottles.ts` | The bottle drawings |
 | `src/build.ts` | Writes the API files |
 | `src/pages.ts` | Writes one HTML page per ingredient |
-| `src/approve.ts` | Turns an approved request into an entry |
-| `.github/` | Request form, approval and publishing |
+| `src/approve.ts` | Adds or changes an entry from an approved request |
+| `.github/` | Request and correction forms, approval and publishing |
 
 ### Draw a bottle
 
@@ -67,6 +70,6 @@ By contributing, you agree that your work is published under the [MIT License](L
 
 ## For admins
 
-- **Approve a request:** edit the issue if something is wrong, then set the `approved` label. The entry is added, the site is published and the issue is closed. If a value is invalid, a comment says what to fix.
+- **Approve a request or correction:** edit the issue if something is wrong, then set the `approved` label. The entry is added or changed, the site is published and the issue is closed with a comment that shows the result. If a value is invalid, a comment says what to fix.
 - **Reject a request:** say why, then close the issue.
-- **Edit or remove an entry:** change `data/ingredients.json` on GitHub.
+- **Remove an entry:** delete its line in `data/ingredients.json` on GitHub.

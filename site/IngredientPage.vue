@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import BottleArt from "./BottleArt.vue";
 import CodeBlock from "./CodeBlock.vue";
-import { groupOf, GROUPS, jsonOf, lineage, link, pageOf, related, repositoryUrl, siteUrl, strength, type Entry } from "./catalog.ts";
+import { correctionUrl, groupOf, GROUPS, jsonOf, lineage, link, pageOf, related, siteUrl, strength, type Entry } from "./catalog.ts";
 
 const { entry } = defineProps<{ entry: Entry }>();
 const { title, items } = related(entry);
@@ -37,7 +37,7 @@ const facts = [
             </dl>
             <p v-if="entry.description" class="lead">{{ entry.description }}</p>
             <CodeBlock :title="`GET /${jsonOf(entry)}`" :code="JSON.stringify({ data: entry }, null, 2)" :copy="`curl ${siteUrl}${jsonOf(entry)}`" :href="link(jsonOf(entry))" />
-            <p class="fix">A value is wrong? <a :href="`${repositoryUrl}/issues/new?title=${encodeURIComponent(`Fix ${entry.name}`)}`">Tell us on GitHub</a></p>
+            <p class="fix">A value is wrong? <a :href="correctionUrl(entry)">Correct it on GitHub</a></p>
         </div>
     </article>
     <section v-if="items.length" class="band-top">

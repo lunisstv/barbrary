@@ -100,8 +100,8 @@ export function checkCatalog(entries: Ingredient[]) {
     if (byId.size !== entries.length) throw new Error("Two ingredients share an id.");
     for (const entry of entries) {
         for (let parentId = entry.parent_id, seen = new Set([entry.id]); parentId; parentId = byId.get(parentId)!.parent_id) {
-            if (byId.get(parentId)?.kind !== "type") throw new Error(`${entry.id}: parent ${parentId} is not a known type.`);
-            if (seen.has(parentId)) throw new Error(`${entry.id}: belongs to itself.`);
+            if (byId.get(parentId)?.kind !== "type") throw new InvalidIngredient({ parent: `${entry.id}: ${parentId} is not a known type.` });
+            if (seen.has(parentId)) throw new InvalidIngredient({ parent: `${entry.id}: belongs to itself.` });
             seen.add(parentId);
         }
     }

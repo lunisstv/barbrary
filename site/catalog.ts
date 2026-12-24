@@ -108,6 +108,9 @@ export function requestUrl(name = "") {
     return `${repositoryUrl}/issues/new?template=ingredient.yml${fields}`;
 }
 
+export const correctionUrl = ({ name }: Entry) =>
+    `${repositoryUrl}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correct ${name}`)}&ingredient=${encodeURIComponent(name)}`;
+
 const channels = (hex: string) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255);
 
 const OPAQUE: Group[] = ["cream", "milk", "jar", "bowl"];
