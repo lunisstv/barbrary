@@ -1,0 +1,72 @@
+# Contributing
+
+Thank you for helping to fill the bar. You don't need to write code.
+
+## Request an ingredient
+
+1. Search the [website](https://lunisstv.github.io/bar-ingredient-catalog/) first, in case it is already there.
+2. Fill in the [request form](https://github.com/lunisstv/bar-ingredient-catalog/issues/new?template=ingredient.yml). Only the name is required.
+
+An admin checks the request. Once approved, it goes live within a few minutes.
+
+## Fix a wrong value
+
+[Open an issue](https://github.com/lunisstv/bar-ingredient-catalog/issues/new) with the ingredient, the correct value and a link that confirms it.
+
+You can also change it yourself:
+
+1. Open [`data/ingredients.json`](data/ingredients.json) and select the pencil. Each ingredient is one line.
+2. Change the value and propose the change as a pull request.
+
+Automatic checks tell you if the format is wrong. Keep the `id` as it is, because apps store it.
+
+## What makes a good entry
+
+- **Name:** as printed on the label. Put short names and other spellings in "Other names".
+- **Kind:** a specific bottle is a product. "Gin" or "Herbal Liqueur" is a generic type, with typical values.
+- **Belongs to:** the closest generic type in the catalogue.
+- **Strength:** from the label or the producer. If it differs by country, say so in the note.
+- **Source:** a page that confirms the values, ideally from the producer.
+- **Description:** one or two neutral sentences in your own words. Don't copy text from shops or producers.
+- **Not sure?** Leave the field empty. Don't guess.
+
+## Change the code
+
+You need Node 24 or newer.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Before you open a pull request, run `npm test` and `npm run build`.
+
+| Path | Purpose |
+|---|---|
+| `data/ingredients.json` | All ingredients |
+| `site/` | Website, built with Vue |
+| `src/search.js` | Search function, also offered to other apps |
+| `site/bottles.ts` | The bottle drawings |
+| `src/build.ts` | Writes the API files |
+| `src/pages.ts` | Writes one HTML page per ingredient |
+| `src/approve.ts` | Turns an approved request into an entry |
+| `.github/` | Request form, approval and publishing |
+
+### Draw a bottle
+
+A new ingredient gets the bottle of its type by itself: every gin the gin bottle, every vodka the vodka bottle, filled with its `color`. Only well-known bottles have their own drawing.
+
+To add one, put it into `FAMOUS` in `site/bottles.ts` under the ingredient's `id`. The outline is a short list of widths and heights. Draw it yourself, and leave out logos and brand lettering.
+
+Open an issue before starting on something big. Keep pull requests small, and don't add dependencies without discussing it first.
+
+By contributing, you agree that your work is published under the [MIT License](LICENSE).
+
+## For admins
+
+- **Approve a request:** edit the issue if something is wrong, then set the `approved` label. The entry is added, the site is published and the issue is closed. If a value is invalid, a comment says what to fix.
+- **Reject a request:** say why, then close the issue.
+- **Edit or remove an entry:** change `data/ingredients.json` on GitHub.

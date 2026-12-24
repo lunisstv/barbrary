@@ -1,0 +1,54 @@
+name: Approve request
+
+# Only people with access to this repository can set labels.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  add:
+    if: github.event.label.name == 'approved' && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Add the ingredient
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          reply="$RUNNER_TEMP/reply.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          give_up() {
+            gh issue comment "$ISSUE" --body-file "$reply"
+            gh issue edit "$ISSUE" --remove-label approved
+            exit 1
+          }
+
+          # Another approval may push first, so start again from the newest catalogue.
+          for attempt in 1 2 3 4 5; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            echo "Something went wrong, see the Actions tab. Set the approved label again to retry." > "$reply"
+            node src/approve.ts "$reply" || give_up
+            git commit --quiet --all --message "Add ingredient from request $ISSUE"
+            if git push --quiet origin HEAD:main; then
+              # Pushes made by a workflow do not start other workflows.
+              gh workflow run publish.yml --ref main
+              gh issue close "$ISSUE" --comment "$(cat "$reply")"
+              exit 0
+            fi
+          done
+          echo "The catalogue could not be saved. Set the approved label again to retry." > "$reply"
+          give_up

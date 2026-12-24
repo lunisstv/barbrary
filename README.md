@@ -1,37 +1,82 @@
 # Bar Ingredient Catalogue
 
-An open catalogue of cocktail ingredients with a public JSON API. It is a standalone platform: any bar app, website or script can use it.
+A free, open catalogue of cocktail ingredients with a JSON API. Look up "gin" and get typical values for gin, or look up a specific bottle and get its own strength, origin, colour and flavours.
 
-- **Public site** at `/`: live search, API docs and a form to request missing ingredients
-- **Admin area** at `/admin`: review requests, add, edit and delete ingredients
-- **API** at `/api/v1`, described in `/openapi.json`
+It belongs to no particular app. Any bar tool, website or script can use it, without an account or key.
 
-## Run it
+- **Website and docs:** <https://lunisstv.github.io/bar-ingredient-catalog/>
+- **Missing an ingredient?** [Request it](https://github.com/lunisstv/bar-ingredient-catalog/issues/new?template=ingredient.yml)
+- **Want to help?** Read the [contribution guide](CONTRIBUTING.md)
 
-Copy `.env.example` to `.env`, set `ADMIN_PASSWORD` (at least 12 characters), then:
+## Use the API
+
+| File | Contents |
+|---|---|
+| `api/v1/ingredients.json` | Every ingredient |
+| `api/v1/ingredients/{id}.json` | One ingredient |
 
 ```bash
-docker compose up -d
+curl https://lunisstv.github.io/bar-ingredient-catalog/api/v1/ingredients/berliner-luft.json
 ```
 
-The site is at <http://localhost:4000>. Data lives in the `catalog_data` volume.
+To search, load the catalogue once and use the included search function. It puts exact names first and ignores accents:
 
-Without Docker you need Node 24 or newer. There is nothing to install:
+```js
+import { searchIngredients } from "https://lunisstv.github.io/bar-ingredient-catalog/search.js";
+
+const response = await fetch("https://lunisstv.github.io/bar-ingredient-catalog/api/v1/ingredients.json");
+const { data } = await response.json();
+
+searchIngredients(data, "gin")[0].name; // "Gin"
+```
+
+An entry looks like this. Unknown values are `null`, or an empty list for `aliases` and `flavors`.
+
+```json
+{
+  "id": "ginstr-stuttgart-dry-gin",
+  "name": "GINSTR Stuttgart Dry Gin",
+  "kind": "product",
+  "parent_id": "gin",
+  "aliases": ["GINSTR"],
+  "producer": "Stuttgart Distillers",
+  "abv": 44,
+  "abv_note": null,
+  "sugar_g_per_l": null,
+  "origin": "Germany",
+  "color": "#ffffff",
+  "flavors": ["Citrusy"],
+  "description": "Small-batch dry gin from Stuttgart with a citrus-led botanical mix.",
+  "source_url": "https://www.stuttgart-tourist.de/en/eat-and-drink/gin-region/stuttgart-dry-gin-ginstr",
+  "parent_name": "Gin"
+}
+```
+
+The website explains each field. There is also an [OpenAPI file](site/public/openapi.json).
+
+Values are for reference and can differ by country. The label on the bottle is what counts.
+
+## Run it yourself
+
+The website is built with Vue and Vite. You need Node 24 or newer.
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
 ```
 
-```bash
-npm test
-```
+`npm run build` writes the finished site to `dist`, with one HTML page per ingredient. It works on any static web host.
 
-## Going public
+To publish your own copy with GitHub Pages:
 
-Put it behind an HTTPS reverse proxy that overwrites or appends `X-Forwarded-For` and sets `X-Forwarded-Proto`, and set `TRUST_PROXY=true`. Without that setting, all visitors share one rate limit and the admin cookie is not marked secure.
+1. Push it to a public GitHub repository, on the `main` branch.
+2. Under Settings → Pages, set the source to **GitHub Actions**.
+3. Create the labels `request` and `approved`.
+4. Replace `lunisstv` in this README and in `CONTRIBUTING.md` with your account. The website adapts by itself.
 
-## Data
+## Licence
 
-`data/ingredients.json` is loaded at start. Entries added to the file later appear after a restart. Entries the database has already seen are left alone, so admin edits and deletions are kept.
-
-Each entry has a `source_url`. Generic types carry typical values, not exact ones. Entries adapted from [bar-assistant/data](https://github.com/bar-assistant/data) are covered by `data/LICENSE-bar-assistant-data.txt`.
+The catalogue and its code are published under the [MIT License](LICENSE). Notices for bundled third-party work are in `data/` and, on the published site, under `licenses/`.

@@ -1,0 +1,75 @@
+name: Request an ingredient
+description: Suggest a bottle or generic type for the catalogue
+title: "Add "
+labels: [request]
+body:
+  - type: markdown
+    attributes:
+      value: Only the name is required. An admin checks every request before it goes live. This request is public.
+  - type: input
+    id: ingredient-name
+    attributes:
+      label: Name
+      description: As printed on the label
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Specific product, Generic type]
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Belongs to
+      description: The generic type, such as Gin or Herbal Liqueur
+  - type: input
+    id: producer
+    attributes:
+      label: Producer
+  - type: input
+    id: abv
+    attributes:
+      label: Strength (% ABV)
+      placeholder: "40"
+  - type: input
+    id: abv-note
+    attributes:
+      label: Strength note
+      description: "For example: 47% in the US"
+  - type: input
+    id: sugar
+    attributes:
+      label: Sugar (g per litre)
+  - type: input
+    id: origin
+    attributes:
+      label: Origin
+      placeholder: Germany
+  - type: input
+    id: color
+    attributes:
+      label: Colour
+      description: "Hex value such as #ca101e"
+  - type: input
+    id: aliases
+    attributes:
+      label: Other names
+      description: Separate with commas
+  - type: input
+    id: flavors
+    attributes:
+      label: Flavours
+      description: Separate with commas
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: A page that confirms the values
+  - type: textarea
+    id: description
+    attributes:
+      label: Description

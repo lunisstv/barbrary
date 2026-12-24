@@ -2,12 +2,27 @@
   "name": "bar-ingredient-catalog",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Open catalogue and API of cocktail ingredients",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "start": "node src/server.ts",
-    "dev": "node --watch --env-file=.env src/server.ts",
-    "test": "node --test"
+    "dev": "node src/build.ts && vite site",
+    "build": "node src/build.ts && vue-tsc --noEmit && vite build site && vite build site --ssr server.ts && node src/pages.ts",
+    "preview": "vite preview site",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5",
+    "vue-tsc": "^3.4.4"
   }
 }

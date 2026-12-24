@@ -1,3 +1,5 @@
+import { searchKey } from "./search.js";
+
 export interface Ingredient {
     id: string;
     name: string;
@@ -17,32 +19,19 @@ export interface Ingredient {
 
 export type FieldErrors = Record<string, string>;
 
-export class HttpError extends Error {
-    status: number;
-    fields?: FieldErrors;
+export class InvalidIngredient extends Error {
+    fields: FieldErrors;
 
-    constructor(status: number, message: string, fields?: FieldErrors) {
-        super(message);
-        this.status = status;
+    constructor(fields: FieldErrors) {
+        super("Some fields need fixing.");
         this.fields = fields;
     }
-}
-
-/** Lowercase words without accents or punctuation, so "Rémy" and "Gordon's" match "remy" and "gordons". */
-export function searchKey(text: string): string {
-    return text
-        .normalize("NFKD")
-        .replace(/[\p{M}'’.]/gu, "")
-        .toLowerCase()
-        .replace(/ł/g, "l")
-        .replace(/[^\p{L}\p{N}]+/gu, " ")
-        .trim();
 }
 
 /** Validates untrusted input. Unknown fields are ignored, blank optional fields become null. */
 export function parseIngredient(input: unknown): Omit<Ingredient, "id"> {
     if (typeof input !== "object" || input === null || Array.isArray(input)) {
-        throw new HttpError(422, "Send a JSON object.");
+        throw new InvalidIngredient({ name: "Must be an object." });
     }
     const source = input as Record<string, unknown>;
     const errors: FieldErrors = {};
@@ -101,6 +90,25 @@ export function parseIngredient(input: unknown): Omit<Ingredient, "id"> {
         description: text("description", 5000),
         source_url: sourceUrl,
     };
-    if (Object.keys(errors).length > 0) throw new HttpError(422, "Some fields need fixing.", errors);
+    if (Object.keys(errors).length > 0) throw new InvalidIngredient(errors);
     return result;
+}
+
+/** Checks rules that involve other entries. */
+export function checkCatalog(entries: Ingredient[]) {
+    const byId = new Map(entries.map((entry) => [entry.id, entry]));
+    if (byId.size !== entries.length) throw new Error("Two ingredients share an id.");
+    for (const entry of entries) {
+        for (let parentId = entry.parent_id, seen = new Set([entry.id]); parentId; parentId = byId.get(parentId)!.parent_id) {
+            if (byId.get(parentId)?.kind !== "type") throw new Error(`${entry.id}: parent ${parentId} is not a known type.`);
+            if (seen.has(parentId)) throw new Error(`${entry.id}: belongs to itself.`);
+            seen.add(parentId);
+        }
+    }
+}
+
+/** One entry per line keeps changes easy to review. */
+export function serialize(entries: Ingredient[]) {
+    const sorted = [...entries].sort((a, b) => (a.id < b.id ? -1 : 1));
+    return `[\n${sorted.map((entry) => JSON.stringify(entry)).join(",\n")}\n]\n`;
 }
