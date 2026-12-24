@@ -1,0 +1,13 @@
+{
+  "name": "bar-ingredient-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open catalogue and API of cocktail ingredients",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch --env-file=.env src/server.ts",
+    "test": "node --test"
+  }
+}
